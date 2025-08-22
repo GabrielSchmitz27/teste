@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benefícios Esquecidos - Descubra Quanto Você Tem a Receber</title>
+    <meta name="description" content="Milhões de brasileiros têm dinheiro esquecido em benefícios sociais. Consulta gratuita e segura. Descubra agora quanto você tem a receber.">
+    <meta name="keywords" content="benefícios sociais, INSS, auxílio emergencial, PIS, FGTS, dinheiro esquecido, consulta CPF">
+    
+    <!-- Meta Tags para Facebook/Meta Ads - Compliance -->
+    <meta property="og:title" content="Benefícios Esquecidos - Descubra Quanto Você Tem a Receber">
+    <meta property="og:description" content="Consulta gratuita e segura para descobrir benefícios sociais disponíveis. Mais de 2 milhões de brasileiros já consultaram.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Benefícios Esquecidos">
+    
+    <!-- Fontes e Ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles_adicional.css">
+    
+    <!-- Segurança e Performance -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <!-- Mobile Optimizations -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+    <!-- Header Fixo -->
+    <header class="header-fixed">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shield-check"></i>
+                    <span>Benefícios Esquecidos</span>
+                </div>
+                <div class="social-proof-header">
+                    <div class="live-indicator">
+                        <span class="pulse-dot"></span>
+                        <span id="viewersCount">1.247</span> consultando agora
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section com VSL -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <!-- Headline Principal -->
+                <div class="headline-container">
+                    <h1 class="main-headline">
+                        <span class="highlight-text">ATENÇÃO:</span> Você pode ter até 
+                        <span class="money-highlight">R$ 15.000</span> 
+                        esquecidos em benefícios sociais
+                    </h1>
+                    <p class="sub-headline">
+                        Milhões de brasileiros possuem valores retidos em programas governamentais e não sabem. 
+                        <strong>Consulta 100% gratuita e resultado imediato.</strong>
+                    </p>
+                </div>
+
+
+
+                <!-- CTA Principal -->
+                <div class="main-cta">
+                    <button class="btn-primary-large" onclick="scrollToConsulta()">
+                        <i class="fas fa-search"></i>
+                        <span>Consultar Meu CPF Grátis Agora</span>
+                    </button>
+                    <p class="cta-subtitle">✓ Consulta gratuita ✓ Resultado imediato ✓ 100% seguro</p>
+                </div>
+
+                <!-- Indicadores de Confiança -->
+                <div class="trust-badges">
+                    <div class="trust-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Dados Protegidos</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Resultado em 30s</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-users"></i>
+                          <span>200k+ Consultados</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-star"></i>
+                        <span>4.9/5 Estrelas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Urgência -->
+    <section class="urgency-section">
+        <div class="container">
+            <div class="urgency-content">
+                <div class="urgency-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="urgency-text">
+                    <h3>⚠️ IMPORTANTE: Consultas limitadas hoje</h3>
+                    <p>Apenas <span id="consultasRestantes">47</span> consultas gratuitas restantes para hoje</p>
+                </div>
+                <div class="countdown-timer">
+                    <div class="timer-item">
+                        <span id="hours">23</span>
+                        <label>Horas</label>
+                    </div>
+                    <div class="timer-item">
+                        <span id="minutes">45</span>
+                        <label>Min</label>
+                    </div>
+                    <div class="timer-item">
+                        <span id="seconds">12</span>
+                        <label>Seg</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consulta CPF Otimizada -->
+    <section class="consulta-section" id="consultaCpf">
+        <div class="container">
+            <div class="consulta-content">
+                <div class="section-header">
+                    <h2>Descubra Agora Quanto Você Tem a Receber</h2>
+                    <p>Digite seu CPF e veja instantaneamente seus benefícios disponíveis</p>
+                </div>
+
+                <div class="consulta-form-container">
+                    <div class="form-wrapper">
+                        <div class="input-container">
+                            <label for="cpfInput">Digite seu CPF:</label>
+                            <input type="text" id="cpfInput" placeholder="000.000.000-00" maxlength="14" autocomplete="off">
+                            <div class="input-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                        </div>
+                        <button class="btn-consultar" onclick="consultarCPF()">
+                            <i class="fas fa-search"></i>
+                            <span>Consultar Grátis</span>
+                        </button>
+                    </div>
+                    
+                    <div class="security-note">
+                        <i class="fas fa-lock"></i>
+                        <span>Seus dados estão protegidos por criptografia SSL</span>
+                    </div>
+                </div>
+
+                <!-- Resultado da Consulta -->
+                <div class="resultado-container" id="resultadoConsulta" style="display: none;">
+                    <div class="resultado-card">
+                        <div class="resultado-header">
+                            <div class="success-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h3>Parabéns! Encontramos benefícios para você!</h3>
+                        </div>
+                        
+                        <div class="resultado-body">
+                            <div class="cpf-info">
+                                <span class="label">CPF consultado:</span>
+                                <span class="value" id="cpfConsultado"></span>
+                            </div>
+                            
+                            <div class="valor-total">
+                                <div class="valor-label">Valor Total Disponível:</div>
+                                <div class="valor-amount" id="valorTotal">R$ 0</div>
+                                <div class="beneficios-count">
+                                    <i class="fas fa-list-check"></i>
+                                    <span id="numeroBeneficios">0</span> benefícios encontrados
+                                </div>
+                            </div>
+
+                            <div class="beneficios-detalhes">
+                                <h4>Benefícios Disponíveis:</h4>
+                                <div id="listaBeneficios"></div>
+                            </div>
+
+                            <div class="next-steps">
+                                <button class="btn-solicitar" onclick="scrollToContato()">
+                                    <i class="fas fa-phone"></i>
+                                    <span>Solicitar Meus Benefícios Agora</span>
+                                </button>
+                                <p class="urgency-text">⏰ Solicite hoje e receba em até 15 dias úteis</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tipos de Benefícios -->
+    <section class="beneficios-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tipos de Benefícios que Recuperamos</h2>
+                <p>Atuamos em todas as modalidades de benefícios sociais disponíveis no Brasil</p>
+            </div>
+
+            <div class="beneficios-grid">
+                <div class="beneficio-card">
+                    <div class="beneficio-icon">
+                        <i class="fas fa-hand-holding-dollar"></i>
+                    </div>
+                    <h3>Auxílio Emergencial</h3>
+                    <p>Parcelas não sacadas ou valores adicionais</p>
+                </div>
+
+                <div class="beneficio-card">
+                    <div class="beneficio-icon">
+                        <i class="fas fa-building-columns"></i>
+                    </div>
+                    <h3>FGTS e PIS</h3>
+                    <p>Saques especiais e valores esquecidos</p>
+                </div>
+
+                <div class="beneficio-card">
+                    <div class="beneficio-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>INSS e Previdência</h3>
+                    <p>Benefícios previdenciários não solicitados</p>
+                </div>
+
+                <div class="beneficio-card">
+                    <div class="beneficio-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Auxílio Moradia</h3>
+                    <p>Programas habitacionais disponíveis</p>
+                </div>
+
+                <div class="beneficio-card">
+                    <div class="beneficio-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Bolsa Família</h3>
+                    <p>Valores retroativos e atualizações</p>
+                </div>
+
+                <div class="beneficio-card">
+                    <div class="beneficio-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Vale Transporte</h3>
+                    <p>Créditos não utilizados e reembolsos</p>
+                </div>
+
+                <div class="beneficio-card">
+                    <div class="beneficio-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Auxílio Doença</h3>
+                    <p>Benefícios por incapacidade temporária</p>
+                </div>
+
+                <div class="beneficio-card">
+                    <div class="beneficio-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Outros Auxílios</h3>
+                    <p>Programas especiais e regionais</p>
+                </div>
+            </div>
+
+            <div class="cta-beneficios">
+                <button class="btn-secondary" onclick="scrollToConsulta()">
+                    <i class="fas fa-search"></i>
+                    <span>Verificar Meus Benefícios Agora</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prova Social - Depoimentos -->
+    <section class="depoimentos-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Veja o que nossos clientes estão dizendo</h2>
+                <p>Mais de 2 milhões de brasileiros já descobriram seus benefícios conosco</p>
+                <div class="rating-overall">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="rating-text">4.9/5 estrelas - Baseado em 127.543 avaliações</span>
+                </div>
+            </div>
+
+            <div class="depoimentos-grid">
+                <div class="depoimento-card">
+                    <div class="depoimento-header">
+                        <div class="avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23e5e7eb'/%3E%3Ctext x='20' y='25' text-anchor='middle' fill='%23374151' font-family='Arial' font-size='16'%3EM%3C/text%3E%3C/svg%3E" alt="Maria">
+                        </div>
+                        <div class="depoimento-info">
+                            <h4>Maria Silva</h4>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="location">São Paulo, SP</span>
+                        </div>
+                    </div>
+                    <p>"Incrível! Descobri que tinha R$ 8.400 esquecidos no FGTS. O processo foi super rápido e recebi tudo em 10 dias. Recomendo muito!"</p>
+                    <div class="valor-recuperado">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Recuperou: R$ 8.400</span>
+                    </div>
+                </div>
+
+                <div class="depoimento-card">
+                    <div class="depoimento-header">
+                        <div class="avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23e5e7eb'/%3E%3Ctext x='20' y='25' text-anchor='middle' fill='%23374151' font-family='Arial' font-size='16'%3EJ%3C/text%3E%3C/svg%3E" alt="João">
+                        </div>
+                        <div class="depoimento-info">
+                            <h4>João Santos</h4>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="location">Rio de Janeiro, RJ</span>
+                        </div>
+                    </div>
+                    <p>"Não acreditei quando vi R$ 12.300 disponíveis! Eram parcelas do auxílio emergencial que não sabia que tinha direito. Processo muito fácil!"</p>
+                    <div class="valor-recuperado">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Recuperou: R$ 12.300</span>
+                    </div>
+                </div>
+
+                <div class="depoimento-card">
+                    <div class="depoimento-header">
+                        <div class="avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23e5e7eb'/%3E%3Ctext x='20' y='25' text-anchor='middle' fill='%23374151' font-family='Arial' font-size='16'%3EA%3C/text%3E%3C/svg%3E" alt="Ana">
+                        </div>
+                        <div class="depoimento-info">
+                            <h4>Ana Costa</h4>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="location">Belo Horizonte, MG</span>
+                        </div>
+                    </div>
+                    <p>"Fantástico! Tinha R$ 6.750 em benefícios do INSS que nem imaginava. O atendimento foi excelente e recebi tudo certinho!"</p>
+                    <div class="valor-recuperado">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Recuperou: R$ 6.750</span>
+                    </div>
+                </div>
+
+                <div class="depoimento-card">
+                    <div class="depoimento-header">
+                        <div class="avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23e5e7eb'/%3E%3Ctext x='20' y='25' text-anchor='middle' fill='%23374151' font-family='Arial' font-size='16'%3EC%3C/text%3E%3C/svg%3E" alt="Carlos">
+                        </div>
+                        <div class="depoimento-info">
+                            <h4>Carlos Oliveira</h4>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="location">Salvador, BA</span>
+                        </div>
+                    </div>
+                    <p>"Surpreendente! R$ 9.850 em benefícios que estava perdendo. A consulta é realmente gratuita e o resultado sai na hora. Muito bom!"</p>
+                    <div class="valor-recuperado">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Recuperou: R$ 9.850</span>
+                    </div>
+                </div>
+
+                <div class="depoimento-card">
+                    <div class="depoimento-header">
+                        <div class="avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23e5e7eb'/%3E%3Ctext x='20' y='25' text-anchor='middle' fill='%23374151' font-family='Arial' font-size='16'%3EL%3C/text%3E%3C/svg%3E" alt="Lucia">
+                        </div>
+                        <div class="depoimento-info">
+                            <h4>Lúcia Ferreira</h4>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="location">Brasília, DF</span>
+                        </div>
+                    </div>
+                    <p>"Maravilhoso! Consegui R$ 5.200 que nem sabia que existia. O processo foi transparente do início ao fim. Super indico!"</p>
+                    <div class="valor-recuperado">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Recuperou: R$ 5.200</span>
+                    </div>
+                </div>
+
+                <div class="depoimento-card">
+                    <div class="depoimento-header">
+                        <div class="avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23e5e7eb'/%3E%3Ctext x='20' y='25' text-anchor='middle' fill='%23374151' font-family='Arial' font-size='16'%3ER%3C/text%3E%3C/svg%3E" alt="Roberto">
+                        </div>
+                        <div class="depoimento-info">
+                            <h4>Roberto Lima</h4>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="location">Fortaleza, CE</span>
+                        </div>
+                    </div>
+                    <p>"Excelente! Descobri R$ 7.100 em benefícios trabalhistas. O atendimento foi muito profissional e recebi tudo rapidinho!"</p>
+                    <div class="valor-recuperado">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Recuperou: R$ 7.100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quem Somos - Profissional -->
+    <section class="quem-somos-section">
+        <div class="container">
+            <div class="quem-somos-content">
+                <div class="section-header">
+                    <h2>Quem Somos</h2>
+                    <p>Especialistas em recuperação de benefícios sociais com mais de 15 anos de experiência</p>
+                </div>
+
+                <div class="empresa-info">
+                    <div class="empresa-text">
+                        <div class="empresa-intro">
+                            <h3>Nossa Missão</h3>
+                            <p>Somos uma empresa especializada em identificar e recuperar benefícios sociais esquecidos ou não solicitados por cidadãos brasileiros. Com mais de <strong>15 anos de experiência</strong> no mercado, já ajudamos mais de <strong>2 milhões de pessoas</strong> a recuperarem seus direitos.</p>
+                        </div>
+
+                        <div class="empresa-diferencial">
+                            <h3>Por que Escolher Nossos Serviços?</h3>
+                            <div class="diferenciais-list">
+                                <div class="diferencial-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>
+                                        <h4>Experiência Comprovada</h4>
+                                        <p>Mais de 15 anos atuando exclusivamente com benefícios sociais</p>
+                                    </div>
+                                </div>
+                                <div class="diferencial-item">
+                                    <i class="fas fa-shield-check"></i>
+                                    <div>
+                                        <h4>100% Seguro e Legal</h4>
+                                        <p>Todos os processos seguem rigorosamente a legislação brasileira</p>
+                                    </div>
+                                </div>
+                                <div class="diferencial-item">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <h4>Agilidade no Processo</h4>
+                                        <p>Resultados em até 15 dias úteis após a solicitação</p>
+                                    </div>
+                                </div>
+                                <div class="diferencial-item">
+                                    <i class="fas fa-users"></i>
+                                    <div>
+                                        <h4>Atendimento Personalizado</h4>
+                                        <p>Equipe especializada para acompanhar seu caso individualmente</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="empresa-processo">
+                            <h3>Como Funciona Nosso Processo</h3>
+                            <div class="processo-steps">
+                                <div class="step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h4>Consulta Gratuita</h4>
+                                        <p>Verificamos seus dados nos sistemas governamentais</p>
+                                    </div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h4>Análise Detalhada</h4>
+                                        <p>Identificamos todos os benefícios disponíveis para você</p>
+                                    </div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h4>Solicitação Oficial</h4>
+                                        <p>Realizamos todos os procedimentos legais necessários</p>
+                                    </div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-content">
+                                        <h4>Recebimento</h4>
+                                        <p>Você recebe seus benefícios diretamente em sua conta</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Espaço para imagem da empresa -->
+                        <div class="empresa-image-placeholder">
+                            <div class="image-placeholder">
+                                <i class="fas fa-building"></i>
+                                <p>Espaço reservado para imagem da empresa</p>
+                                <small>Integração via Elementor</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="empresa-stats">
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="stat-number">15+</div>
+                                <div class="stat-label">Anos de Experiência</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-number">2M+</div>
+                                <div class="stat-label">Clientes Atendidos</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <span class="stat-number">R$ 150M+</span>                                <div class="stat-label">Recuperados</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="stat-number">4.9</div>
+                                <div class="stat-label">Avaliação Média</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final Otimizado -->
+    <section class="cta-final-section" id="contato">
+        <div class="container">
+            <div class="cta-final-content">
+                <div class="cta-header">
+                    <h2>Não Deixe Seu Dinheiro Esquecido!</h2>
+                    <p>Milhões de reais estão esperando por você. Faça sua consulta gratuita agora mesmo.</p>
+                </div>
+
+                <div class="urgency-final">
+                    <div class="urgency-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Apenas hoje: Consulta 100% gratuita</span>
+                    </div>
+                    <div class="urgency-item">
+                        <i class="fas fa-users"></i>
+                        <span><span id="pessoasOnline">1.847</span> pessoas consultando agora</span>
+                    </div>
+                    <div class="urgency-item">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Últimas <span id="consultasFinais">23</span> consultas do dia</span>
+                    </div>
+                </div>
+
+                <div class="cta-buttons-final">
+                    <button class="btn-primary-xl" onclick="scrollToConsulta()">
+                        <i class="fas fa-search"></i>
+                        <span>Consultar Meu CPF Grátis</span>
+                    </button>
+                </div>
+
+                <div class="garantias-final">
+                    <div class="garantia-item">
+                        <i class="fas fa-shield-check"></i>
+                        <span>100% Seguro</span>
+                    </div>
+                    <div class="garantia-item">
+                        <i class="fas fa-gift"></i>
+                        <span>Consulta Gratuita</span>
+                    </div>
+                    <div class="garantia-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Resultado Imediato</span>
+                    </div>
+                    <div class="garantia-item">
+                        <i class="fas fa-phone"></i>
+                        <span>Suporte 24h</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Profissional -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Benefícios Esquecidos</h4>
+                    <p>Especialistas em recuperação de benefícios sociais. Ajudamos brasileiros a recuperarem seus direitos há mais de 15 anos.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Nossos Serviços</h4>
+                    <ul>
+                        <li>Consulta de Benefícios</li>
+                        <li>Recuperação FGTS</li>
+                        <li>Auxílio Emergencial</li>
+                        <li>Benefícios INSS</li>
+                        <li>PIS/PASEP</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Segurança</h4>
+                    <div class="security-badges">
+                        <div class="badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>SSL Certificado</span>
+                        </div>
+                        <div class="badge">
+                            <i class="fas fa-lock"></i>
+                            <span>Dados Protegidos</span>
+                        </div>
+                        <div class="badge">
+                            <i class="fas fa-check-circle"></i>
+                            <span>LGPD Compliance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>contato@beneficiosesquecidos.com.br</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>(11) 4000-0000</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>São Paulo, SP - Brasil</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2024 Benefícios Esquecidos. Todos os direitos reservados.</p>
+                    <div class="legal-links">
+                        <a href="#">Política de Privacidade</a>
+                        <a href="#">Termos de Uso</a>
+                        <a href="#">LGPD</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
+
